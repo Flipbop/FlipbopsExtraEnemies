@@ -39,7 +39,7 @@ internal class RevDialogue
                         new (AmCat, "squint", "Have we met?")
                     }),
                     new (AmRev, "I am Rev. Perhaps you will be able to match me in combat?", true),
-                    new (AmRev, "Play by my rules, and I might just reward you. Unless you just want an old fashioned brawl.", true, choiceFunc: RevChallenge),
+                    new (AmRev, "Play by my rules, and I might just reward you. Unless you just want an old fashioned brawl.", true),
                     
                 ]
             }},
@@ -52,9 +52,9 @@ internal class RevDialogue
                 dialogue = [
                     new (new List<DialogueThing>
                     {
-                        new (AmRev, "You again! Ready for <c=keyword>another duel</c>?", true, choiceFunc: RevChallenge),
-                        new (AmRev, "<c=keyword>Another duel</c> to pass the time?", true, choiceFunc: RevChallenge),
-                        new (AmRev, "Would you like to <c=keyword>duel</c>?", true, choiceFunc: RevChallenge),
+                        new (AmRev, "You again! Ready for <c=keyword>another duel</c>?", true),
+                        new (AmRev, "<c=keyword>Another duel</c> to pass the time?", true),
+                        new (AmRev, "Would you like to <c=keyword>duel</c>?", true),
                     })
                     
                 ]
@@ -73,7 +73,7 @@ internal class RevDialogue
                     new (AmMax, "squint","So you mean to tell me you just look like this?"),
                     new (AmRev, "squint","Yes?", true),
                     new (AmMax, "Cool."),
-                    new (AmRev, "Would you like a duel?", true, choiceFunc: RevChallenge),
+                    new (AmRev, "Would you like a duel?", true),
                     
                 ]
             }},
@@ -92,7 +92,7 @@ internal class RevDialogue
                     new (AmMax, "Oh c'mon! Everyone has heard of him!"),
                     new (AmRev, "Not me apparently.", true),
                     new (AmMax, "Okay, I will come back with a picture of him to prove it to you."),
-                    new (AmRev, "Sure, but in the meantime, want another duel?", true, choiceFunc: RevChallenge),
+                    new (AmRev, "Sure, but in the meantime, want another duel?", true),
                     
                 ]
             }},

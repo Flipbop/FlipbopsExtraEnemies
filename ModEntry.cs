@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Flipbop.BOAF;
+using Flipbop.Rosa;
 
 namespace Flipbop.EnemyPack2;
 
@@ -30,15 +31,24 @@ public sealed class ModEntry : SimpleMod
 	internal INonPlayableCharacterEntryV2 FishBreathCharacter { get; }
 	internal INonPlayableCharacterEntryV2 RevCharacter { get; }
 	
+	internal IDeckEntry RevDeck { get; }
+
 	internal IStatusEntry ReloadStatus { get; }
+	internal IStatusEntry HPStatus { get; }
+	internal IStatusEntry DuelStatus { get; }
+	internal ISpriteEntry duelSprite { get; }
+	internal ISpriteEntry hpSprite { get; }
 	internal ISpriteEntry reloadSprite { get; }
+	internal ISpriteEntry reloadCostSprite { get; }
 
 
 	public IModHelper helper { get; }
 	
 
 	internal static IReadOnlyList<Type> SpecialCardTypes { get; } = [
-
+		typeof(ReloadCard),
+		typeof(BlockCard),
+		typeof(ShootCard),
 	];
 	internal static IReadOnlyList<Type> CommonArtifacts { get; } = [
 		
@@ -54,6 +64,7 @@ public sealed class ModEntry : SimpleMod
 	[
 		typeof(RevEnemy),
 		typeof(FishGuyEnemy),
+		typeof(MantisEnemy),
 	];
 
 	internal static readonly IEnumerable<Type> RegisterableTypes
@@ -71,7 +82,11 @@ public sealed class ModEntry : SimpleMod
 		ModSettings = helper.Storage.LoadJson<ModSettings>(helper.Storage.GetMainStorageFile("json"));
 
 		reloadSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Status/Reload.png"));
+		reloadCostSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Icons/ReloadCost.png"));
+		hpSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Status/HP.png"));
+		duelSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Status/Duel.png"));
 
+		
 		helper.Events.OnModLoadPhaseFinished += (_, phase) =>
 		{
 			if (phase != ModLoadPhase.AfterDbInit)
@@ -103,7 +118,17 @@ public sealed class ModEntry : SimpleMod
 			AccessTools.DeclaredMethod(registerableType, nameof(IRegisterable.Register))?.Invoke(null, [package, helper]);
 		
 		ReloadManager.ApplyPatches(Harmony, logger);
+		HPManager.ApplyPatches(Harmony, logger);
+		DuelManager.ApplyPatches(Harmony, logger);
 
+		
+		RevDeck = helper.Content.Decks.RegisterDeck("Rev", new()
+		{
+			Definition = new() { color = new("e0ad00"), titleColor = Colors.white },
+			DefaultCardArt = StableSpr.cards_colorless,
+			BorderSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Character/Rev/CardFrame.png")).Sprite,
+			Name = this.AnyLocalizations.Bind(["Rev","character", "name"]).Localize,
+		});
 		
 		FishBreathCharacter = helper.Content.Characters.V2.RegisterNonPlayableCharacter("FishBreath", new NonPlayableCharacterConfigurationV2()
 		{
@@ -160,11 +185,38 @@ public sealed class ModEntry : SimpleMod
 			Description = AnyLocalizations.Bind(["status", "Reload", "description"])
 				.Localize
 		});
+		HPStatus = ModEntry.Instance.Helper.Content.Statuses.RegisterStatus("Lives", new()
+		{
+			Definition = new()
+			{
+				icon = hpSprite.Sprite,
+				color = Colors.redd,
+				isGood = true,
+			},
+			Name = AnyLocalizations.Bind(["status", "HP", "name"]).Localize,
+			Description = AnyLocalizations.Bind(["status", "HP", "description"])
+				.Localize
+		});
+		DuelStatus = ModEntry.Instance.Helper.Content.Statuses.RegisterStatus("Duel", new()
+		{
+			Definition = new()
+			{
+				icon = duelSprite.Sprite,
+				color = new Color("9b1100"),
+				isGood = false,
+			},
+			Name = AnyLocalizations.Bind(["status", "Duel", "name"]).Localize,
+			Description = AnyLocalizations.Bind(["status", "Duel", "description"])
+				.Localize
+		});
 
 		EventsModded.Register(helper);
 		
 		_ = new RevDialogue();
 		_ = new ReloadManager();
+		_ = new ReloadCostManager();
+		_ = new HPManager();
+		_ = new DuelManager();
 		SetUpModSettings(helper);
 	}
 

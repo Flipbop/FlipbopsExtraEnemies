@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EnemyPack2")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("0.1.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.1.0+cc95e5e26274e981a9d8309a77b9271be3969f2d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.1.0+07a0d5f0bedbe335a9f1182b2259587f59df3b1f")]
 [assembly: System.Reflection.AssemblyProductAttribute("EnemyPack2")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EnemyPack2")]
 [assembly: System.Reflection.AssemblyVersionAttribute("0.1.0.0")]

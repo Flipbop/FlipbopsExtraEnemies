@@ -1,11 +1,12 @@
 {
     "character": {
         "fishguy": "Fish Breath",
-        "rev": "Rev",
+        "rev": "Rev"
     },
     "ship": {
         "fishguy" : "The Dredger",
-        "rev": "\"High Noon\""
+        "rev": "\"High Noon\"",
+        "mantis": "MTS-27 \"Mantis\" Striker"
     },
     "midrow": {
         "FishingHook": {
@@ -18,12 +19,36 @@
             "1": "<c=healing>ACCEPT</c>\nBoth parties agree to race to play a game of <c=keyword>Block, Shoot, Reload</c>. <c=keyword>The enemy will behave differently and there's consequences for winning or losing.</c>",
             "0": "<c=downside>DENY</c>\nJust fight normally.",
             "2": "Hear the rules to the game."
+        },
+        "ReloadCost": {
+            "name": "AMMO REQUIRED",
+            "description": "You must spend <c=status>{0} RELOAD</c> for this action to take effect."
         }
     },
     "status": {
         "Reload": {
             "name": "RELOAD",
             "description": "This ship may spend 1 <c=status>RELOAD</c> to fire it's cannon."
+        },
+        "HP": {
+            "name": "LIVES",
+            "description": "Lose 1 when hit. If this reaches 0, this ship loses the duel!"
+        },
+        "Duel": {
+            "name": "DUEL",
+            "description": "You are locked in a duel, card drawing is prohibited."
+        }
+    },
+    "card": {
+        "Reload": {
+            "name": "Reload"
+        },
+        "Block": {
+            "name": "Block"
+        },
+        "Shoot": {
+            "name": "Shoot",
+            "description": "Activate all enemy intents. Fire a single 1 damage shot for <c=status>1 RELOAD></c>."
         }
     }
 }
