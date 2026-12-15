@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net8.0": {
       "EnumByNameSourceGenerator/1.1.2": {
@@ -103,28 +103,31 @@
     ]
   },
   "packageFolders": {
-    "/Users/christopherfranson/.nuget/packages/": {}
+    "C:\\Users\\chris\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "0.1.0",
     "restore": {
-      "projectUniqueName": "/Users/christopherfranson/Desktop/Cobalt Core Mods/EnemyPack2Git/EnemyPack2/EnemyPack2.csproj",
+      "projectUniqueName": "C:\\Users\\chris\\OneDrive\\Desktop\\Cobalt Core Mods\\FlipbopsExtraEnemies\\EnemyPack2.csproj",
       "projectName": "EnemyPack2",
-      "projectPath": "/Users/christopherfranson/Desktop/Cobalt Core Mods/EnemyPack2Git/EnemyPack2/EnemyPack2.csproj",
-      "packagesPath": "/Users/christopherfranson/.nuget/packages/",
-      "outputPath": "/Users/christopherfranson/Desktop/Cobalt Core Mods/EnemyPack2Git/EnemyPack2/obj/",
+      "projectPath": "C:\\Users\\chris\\OneDrive\\Desktop\\Cobalt Core Mods\\FlipbopsExtraEnemies\\EnemyPack2.csproj",
+      "packagesPath": "C:\\Users\\chris\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\chris\\OneDrive\\Desktop\\Cobalt Core Mods\\FlipbopsExtraEnemies\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/christopherfranson/.nuget/NuGet/NuGet.Config"
+        "C:\\Users\\chris\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
       ],
       "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "projectReferences": {}
         }
@@ -134,10 +137,11 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "9.0.200"
+      "SdkAnalysisLevel": "11.0.100"
     },
     "frameworks": {
       "net8.0": {
+        "framework": "net8.0",
         "targetAlias": "net8.0",
         "dependencies": {
           "EnumByNameSourceGenerator": {
@@ -165,11 +169,15 @@
         "downloadDependencies": [
           {
             "name": "Microsoft.AspNetCore.App.Ref",
-            "version": "[8.0.13, 8.0.13]"
+            "version": "[8.0.34, 8.0.34]"
           },
           {
             "name": "Microsoft.NETCore.App.Ref",
-            "version": "[8.0.13, 8.0.13]"
+            "version": "[8.0.34, 8.0.34]"
+          },
+          {
+            "name": "Microsoft.WindowsDesktop.App.Ref",
+            "version": "[8.0.34, 8.0.34]"
           }
         ],
         "frameworkReferences": {
@@ -177,7 +185,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.200/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
